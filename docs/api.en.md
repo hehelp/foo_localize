@@ -26,7 +26,7 @@ void apply_label(pfc::string_base& out, const char* english) {
 }
 ```
 
-Use `translate_w` for a wide-character source. The result is still UTF-8. Pack ids match `foo-lang` file names, for example `zh-CN`.
+Use `translate_w` for a wide-character source. The result is still UTF-8. Pack ids match the file names in `foo-lang/translate/`, for example `zh-CN`.
 
 ```cpp
 localize_api::ptr api;
@@ -86,7 +86,7 @@ The old `translate("Title")` does not translate (default is false). `translate_s
 
 ## Query / add / edit entries (C++)
 
-`lang_name` may be null or empty; the current pack is used. Writes are **string** values in `foo-lang/<id>.json`. The API does not build `exclude_classes`. If the key is already a rule object: `add_translation` returns false; `modify_translation` updates only `__default__`.
+`lang_name` may be null or empty; the current pack is used. Writes are **string** values in `foo-lang/translate/<id>.json`. The API does not build `exclude_classes`. If the key is already a rule object: `add_translation` returns false; `modify_translation` updates only `__default__`.
 
 ```cpp
 localize_api::ptr api;
@@ -436,7 +436,7 @@ if (engine.HasTranslation("Play", "ja-JP")) {
 | | `translated` (String, required): translation. |
 | | `lang` (String, optional): which pack to write. Omit or empty → current pack. |
 | **Returns** | `Boolean`. `true` on write. `false` if the key already exists (including rule objects), the pack is missing, or the engine is unavailable. |
-| **Notes** | Writes a string value in `foo-lang/<id>.json`; does not build `exclude_classes`. Reloads the dictionary immediately if the active pack was changed. |
+| **Notes** | Writes a string value in `foo-lang/translate/<id>.json`; does not build `exclude_classes`. Reloads the dictionary immediately if the active pack was changed. |
 
 ```javascript
 var added = engine.AddTranslation("Settings", "设置");

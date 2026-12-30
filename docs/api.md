@@ -26,7 +26,7 @@ void apply_label(pfc::string_base& out, const char* english) {
 }
 ```
 
-宽字符原文用 `translate_w`，译文仍是 UTF-8。语言包 id 与 `foo-lang` 文件名一致，例如 `zh-CN`。
+宽字符原文用 `translate_w`，译文仍是 UTF-8。语言包 id 与 `foo-lang/translate/` 里的文件名一致，例如 `zh-CN`。
 
 ```cpp
 localize_api::ptr api;
@@ -86,7 +86,7 @@ void apply_label_at(HWND hwnd, pfc::string_base& out, const char* english) {
 
 ## 查 / 加 / 改词条（C++）
 
-`lang_name` 可空，空则用当前语言包。写入的是 `foo-lang/<id>.json` 的**字符串**值；不会从接口拼 `exclude_classes`。键已是规则对象时：`add_translation` 返回 false；`modify_translation` 只改 `__default__`。
+`lang_name` 可空，空则用当前语言包。写入的是 `foo-lang/translate/<id>.json` 的**字符串**值；不会从接口拼 `exclude_classes`。键已是规则对象时：`add_translation` 返回 false；`modify_translation` 只改 `__default__`。
 
 ```cpp
 localize_api::ptr api;
@@ -436,7 +436,7 @@ if (engine.HasTranslation("Play", "ja-JP")) {
 | | `translated`（String，必填）：译文。 |
 | | `lang`（String，可选）：写入哪个包。省略或空则写当前语言包。 |
 | **返回值** | `Boolean`。写入成功为 `true`。键已存在（含规则对象）、语言包不存在、或引擎不可用为 `false`。 |
-| **说明** | 写入 `foo-lang/<id>.json` 的字符串值，不会拼 `exclude_classes`。当前语言包被改到时会立刻重载词典。 |
+| **说明** | 写入 `foo-lang/translate/<id>.json` 的字符串值，不会拼 `exclude_classes`。当前语言包被改到时会立刻重载词典。 |
 
 ```javascript
 var added = engine.AddTranslation("Settings", "设置");

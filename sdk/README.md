@@ -26,7 +26,7 @@ void apply_label(pfc::string_base& out, const char* english) {
 
 宽字符原文用 `translate_w`，译文仍是 UTF-8。
 
-语言包 id 与 `foo-lang` 文件名一致，例如 `zh-CN`。
+语言包 id 与 `foo-lang/translate/` 里的文件名一致，例如 `zh-CN`。
 
 ```cpp
 localize_api::ptr api;

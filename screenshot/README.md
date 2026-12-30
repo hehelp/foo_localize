@@ -8,6 +8,8 @@ Windows（`win/`）：
 - `menu-item-zh.png` / `menu-item.png` — 查看 → 动态多语引擎
 - `setting-zh.png` / `setting.png` — 首选项 · 动态多语引擎
 - `manage-zh.png` / `manage.png` — 语言包管理
+- `download_packs-zh.png` / `download_packs.png` — 下载语言包
+- `upload_packs-zh.png` / `upload_packs.png` — 分享语言包
 
 macOS（`macOS/`）：
 

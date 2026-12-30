@@ -2,17 +2,32 @@
 
 # Dynamic Multilingual Engine (foo_localize)
 
-It employs a non-destructive localization approach, requiring no modifications to the original official executables or DLL files. By loading external plain-text JSON language packs, it dynamically intercepts and replaces interface text at runtime. It offers seamless support not only for Simplified and Traditional Chinese but also for a wide range of languages—such as Japanese, Russian, Spanish, German, and French—simply by swapping the corresponding JSON dictionary.
+It employs a non-destructive localization approach, requiring no modifications to the original official executables or DLL files. By loading external plain-text JSON language packs, it dynamically intercepts and replaces interface text at runtime. Simplified Chinese is built in; for any other language, download a shared language pack or write your own JSON dictionary.
 
 It offers deep compatibility with standard Win32 controls, JScript-based panels, and modern WebView2-based front-end UIs.
 
 Chinese display name **动态多语引擎**.
 
-Component version: `1.7.1`.
+Component version: `1.8.0`.
 
 This repository hosts **release notes** and open language-pack JSON. The component source is not published. Get the installer from the repo **[Releases](https://github.com/hehelp/foo_localize/releases)** page.
 
 ## Updates
+
+### 1.8.0 (2026-12-28)
+
+- The language pack manager is now a multi-column tree (source, place, translation) that shows the total and untranslated counts. Harvested strings have their own window.
+- Place translations: the same source text can have different translations in menus, buttons, labels, window titles and so on, and can be limited to one component. The Place column shows where each text has appeared.
+- Number placeholders: write `{d}` for a whole number and `{f}` for a decimal, and one entry translates a whole family of texts, such as `Back by {d} seconds`. The context menu converts existing entries.
+- Regex entries (advanced): regular expressions for texts that placeholders cannot describe.
+- Only Simplified Chinese and the English template are built in now. Packs you already have are kept, but upgrades no longer add entries to the other languages.
+- Create, rename and save copies of language packs, or merge entries from another pack without changing existing translations.
+- **Contribute a translation** is now **Share a language pack**: choose any JSON file and give it a name and a description.
+- The download window lists all languages by default. Select a pack to preview and search it. Ratings and reviews were removed.
+- The plugin's own UI languages are now JSON files in `foo-lang/ui/`, so you can add your own. Translation packs moved to `foo-lang/translate/`; existing files are moved automatically on startup.
+- Harvesting skips playback status lines, default control names and plain numbers. Old records can be cleaned up with one click.
+- Windows: fixed text in edit boxes at the top of a dialog being translated as menu text.
+- Windows: fixed double-clicking a source or place always editing the translation in the first row.
 
 ### 1.7.1 (2026-10-07)
 
@@ -160,9 +175,7 @@ This repository hosts **release notes** and open language-pack JSON. The compone
 
 ![Download Language pack](screenshot/win/download_packs.png)
 
-![Upload Language pack](screenshot/win/upload_packs.png)
-
-![Submit review](screenshot/win/submit_review.png)
+![Share a language pack](screenshot/win/upload_packs.png)
 
 ### macOS
 
@@ -200,24 +213,32 @@ Language packs stay in the user profile, not the program folder:
 | OS      | Language-pack folder                |
 | ------- | ----------------------------------- |
 | Windows | `%APPDATA%\foobar2000-v2\foo-lang\` |
-| macOS   | `~/Library/foobar2000-v2/foo-lang\` |
+| macOS   | `~/Library/foobar2000-v2/foo-lang/` |
+
+
+It has two subfolders:
+
+- `translate/`: translation packs, used for the foobar2000 UI
+- `ui/`: the plugin's own UI languages. Simplified Chinese is built in; other languages such as `en-US.json` live here
+
+Up to 1.7.1 packs were stored directly in `foo-lang`. They are moved to `translate/` on the first start after the upgrade.
 
 
 
 
 ## Install
 
-1. Open **[Releases](https://github.com/hehelp/foo_localize/releases)** and download `foo_localize-1.6.1.fb2k-component` (official foobar package: one zip with 32-bit, 64-bit, and macOS; Install picks the matching binary).
+1. Open **[Releases](https://github.com/hehelp/foo_localize/releases)** and download `foo_localize-1.8.0.fb2k-component` (official foobar package: one zip with 32-bit, 64-bit, and macOS; Install picks the matching binary).
 2. In foobar: **File → Preferences → Components → Install**, then pick that file.
 3. Or copy the matching DLL / `.component` into the folder above and **fully quit, then reopen** foobar2000.
 
-On first launch the built-in packs are written to `foo-lang` **only when that file is missing**. Existing JSON is never overwritten, so upgrading the component does not discard your edits.
+On first launch the built-in packs are written to `foo-lang/translate/`. After an upgrade, new built-in entries are added to the existing files. **Entries you already have are not changed**, so your edits are kept.
 
 A typical 64-bit Windows path:
 
 ```
 C:\Users\<name>\AppData\Roaming\foobar2000-v2\user-components-x64\foo_localize\foo_localize.dll
-C:\Users\<name>\AppData\Roaming\foobar2000-v2\foo-lang\
+C:\Users\<name>\AppData\Roaming\foobar2000-v2\foo-lang\translate\
 ```
 
 foobar cannot overwrite the DLL while it is running. Quit first.
@@ -225,10 +246,12 @@ foobar cannot overwrite the DLL while it is running. Quit first.
 ## Usage
 
 - **Master switch**: Off after a fresh install. Enable it under **View → Dynamic Multilingual Engine → Enable**, or in Preferences.
-- **Scopes**: separately enable menus, **Translate DUI main menu**, dialogs, and playlist / library text. Windows also has **Enable static resource translation** (gated by the master switch, off by default).
-- **Switch language**: **View → Dynamic Multilingual Engine → Language**, or **File → Preferences → Display → Dynamic Multilingual Engine** and pick **Target language**. **Manage packs** edits entries, merges harvest files, and can translate online.
+- **Scopes**: separately enable menus, **Translate DUI main menu**, dialogs, and playlist / library text. Windows also has **Enable static resource translation** (gated by the master switch, on by default) and **Translate WebView page text** (off by default).
+- **Switch language**: **View → Dynamic Multilingual Engine → Language**, or **File → Preferences → Display → Dynamic Multilingual Engine** and pick **Target language**. The pack chosen in the pack manager is only for editing and does not change the target language.
 - **Developer Mode**: same **View → Dynamic Multilingual Engine** submenu.
-- Developer Mode appends unmatched UI English to `foo-lang/harvest.txt`. Merge new keys into the JSON, then pick the language again or restart.
+- Developer Mode appends unmatched UI English to `foo-lang/harvest.txt`. In the pack manager, the **Harvest** window lets you translate these strings and add them to a pack.
+- **Manage language packs**: edit translations, set place translations, replace numbers with placeholders, edit regex entries, translate online, create, rename or save copies of packs, and merge entries from another pack.
+- **Download / Share a language pack**: in the same **View** submenu. You can preview every entry before downloading. Sharing asks for a nickname, a pack name and an optional description. The email address is optional, never shown, and only used to recover your uploads.
 
 `en-US-template.json` has empty values, so selecting it shows the original English. Use it as a blank for a new pack.
 
@@ -242,13 +265,16 @@ The English UI string is the key; the translation is the JSON value. An empty va
 | Rule              | Meaning                                                                                                                                                  |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Exact match       | Look up the on-screen source text; ASCII case can fold, and a leading `•` / surrounding spaces / zero-width format characters are stripped first         |
-| `@name`           | Language-menu label only; not substituted into the UI                                                                                                    |
+| `@name`           | Pack name shown in the language menu, the pack manager and the share window; not substituted into the UI |
+| Place translation | `scenes` gives the same source different translations by place or component |
+| Numbers           | `{d}` is a whole number, `{f}` a whole or decimal number: `"Back by {d} seconds": "后退 {d} 秒"`; entries without placeholders win |
+| Regex entry       | Advanced: `@regex` translates texts that placeholders cannot describe; all other entries win |
 | Menu accelerators | Text after `\t` is the shortcut; translate only the visible part before `\t`                                                                             |
 | Empty value       | Do not translate                                                                                                                                         |
 | Do not translate  | Track titles, file names, playlist names, paths, URLs, `foobar2000`, `foo_*`, `ReFacets`, `UPnP`, `FFmpeg`, font names, Title Formatting, config scripts |
-| First-run seed    | A built-in pack is written only if that file is **absent** from `foo-lang`                                                                               |
-| Upgrades          | Existing JSON is kept; to restore a shipped pack, back it up, delete that file, and restart                                                              |
-| Harvest           | Developer Mode → `harvest.txt` → merge into JSON → pick the language again                                                                               |
+| First-run seed    | The full built-in pack is written if that file is absent from `foo-lang/translate/` |
+| Upgrades          | Only missing entries are added, existing ones are kept; to restore a shipped pack, back it up, delete that file, and restart |
+| Harvest           | Developer Mode → Manage language packs → Harvest → add to the pack |
 
 
 `[dict/](dict/)` in this repo matches the built-in seeds. Writing guide: [Language pack guide](docs/lang-pack.en.md).
@@ -259,12 +285,6 @@ Shipped files:
 | File                  | Display name       |
 | --------------------- | ------------------ |
 | `zh-CN.json`          | 简体中文               |
-| `zh-TW.json`          | 繁體中文               |
-| `ja-JP.json`          | 日本語                |
-| `ru-RU.json`          | Русский            |
-| `es-ES.json`          | Español            |
-| `de-DE.json`          | Deutsch            |
-| `fr-FR.json`          | Français           |
 | `en-US-template.json` | English (template) |
 
 
